@@ -87,6 +87,7 @@ function WorkspaceShowcase({ active, onSelect }: { active: ModuleId; onSelect: (
         </h2>
       </div>
       <div className="mx-auto max-w-4xl">
+        {/* Main Workspace */}
         <Workspace active={active} onSelect={onSelect} />
         <p className="mt-4 px-1 text-sm leading-relaxed text-muted dark:text-night-muted">
           <span className="font-semibold text-ink dark:text-night-ink">{current.title}. </span>
@@ -101,10 +102,18 @@ export default function LandingPage() {
   const [activeModule, setActiveModule] = useState<ModuleId>("os");
 
   return (
-    <div id="top" className="relative min-h-screen overflow-hidden bg-paper text-ink dark:bg-night dark:text-night-ink">
-      <div aria-hidden="true" className="hero-ambient-glow pointer-events-none fixed inset-0 z-0" />
-      <div aria-hidden="true" className="hero-grid-pattern pointer-events-none absolute inset-x-0 top-0 z-0 h-180" />
+    <div className="relative min-h-screen flex flex-col bg-stone-50 dark:bg-[#15171B] overflow-hidden transition-colors duration-500">
+      <div
+        aria-hidden="true"
+        className="hero-ambient-glow pointer-events-none fixed inset-0 z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-grid-pattern pointer-events-none absolute inset-x-0 top-0 h-300 z-0"
+      />
+
       <Header />
+
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 pb-16 pt-12 sm:gap-20 sm:px-8 sm:pt-16">
         <HeroSection active={activeModule} onSelect={setActiveModule} />
         <WorkspaceShowcase active={activeModule} onSelect={setActiveModule} />

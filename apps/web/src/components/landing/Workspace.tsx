@@ -1,7 +1,11 @@
 "use client";
-import { useEffect, useState, type ReactElement } from "react";
-import Link from "next/link";
-import { ArrowRight, Check, Kanban, Menu, Moon, Receipt, Sparkles, Sun, Users, Waypoints, X, type LucideIcon, } from "lucide-react";
+import { type ReactElement } from "react";
+import { Kanban, Receipt, Sparkles, Users, Waypoints, type LucideIcon, } from "lucide-react";
+import {
+  motion,
+  AnimatePresence,
+  MotionConfig,
+} from "framer-motion";
 
 type ModuleId = "people" | "projects" | "os" | "finance" | "ai";
 
@@ -65,7 +69,7 @@ const modules: {
       description: "Draft the update, flag the slip, and send the invoice from the same thread.",
       icon: Sparkles,
     },
-];
+  ];
 
 function PeoplePreview() {
   const people = [
@@ -232,47 +236,261 @@ const previews: Record<ModuleId, () => ReactElement> = {
   ai: AiPreview,
 };
 
-export default function Workspace({ active, onSelect }: { active: ModuleId; onSelect: (id: ModuleId) => void }) {
-  const current = modules.find((module) => module.id === active) ?? modules[2];
-  const Preview = previews[active];
+
+export default function Workspace({
+  active,
+  onSelect,
+}: {
+  active: ModuleId;
+  onSelect: (id: ModuleId) => void;
+}) {
+  const current =
+    modules.find((module) => module.id === active) ?? modules[2];
+
+  const Preview = previews[current.id];
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_24px_60px_-32px_rgba(20,33,61,0.45)] dark:border-night-line dark:bg-night-card dark:shadow-[0_24px_60px_-28px_rgba(0,0,0,0.7)]">
-      <div className="flex items-center gap-3 border-b border-line px-4 py-3 dark:border-night-line">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#e7b3a4]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ead59a]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#b7c9ae]" />
-        </span>
-        <span className="font-display text-xs text-muted dark:text-night-muted">workspace / {current.label.toLowerCase()}</span>
-      </div>
-      <div className="grid min-h-[360px] grid-cols-[64px_1fr] sm:grid-cols-[72px_1fr]">
-        <div className="flex flex-col items-center gap-1 border-r border-line bg-paper/70 py-3 dark:border-night-line dark:bg-night/50" role="tablist" aria-label="Workspace modules">
-          {modules.map((module) => {
-            const Icon = module.icon;
-            const selected = module.id === active;
-            return (
-              <button
-                key={module.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-label={module.title}
-                onClick={() => onSelect(module.id)}
-                className={`flex h-11 w-11 items-center justify-center rounded-xl transition ${selected
-                  ? "bg-navy text-amber-300 shadow-sm dark:bg-amber-400 dark:text-night"
-                  : "text-muted hover:bg-white hover:text-ink dark:text-night-muted dark:hover:bg-night-raise dark:hover:text-night-ink"
-                  }`}
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        initial={{ opacity: 0, y: 35, scale: 0.975 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="relative mx-auto w-full max-w-6xl"
+      >
+        {/* Ambient glow behind workspace */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-linear-to-br from-amber-500/10 via-transparent to-blue-500/5 opacity-80 blur-3xl dark:from-amber-400/8 dark:to-blue-400/6 transition-colors duration-500"
+        />
+        {/* Main workspace frame */}
+        <div className="group relative overflow-hidden rounded-2xl bg-white/90 shadow-[0_30px_100px_-35px_rgba(15,23,42,0.25)] backdrop-blur-2xl transition-shadow duration-500 hover:shadow-[0_35px_110px_-35px_rgba(15,23,42,0.32)] sm:rounded-3xl dark:bg-[#1B1E24]/95 dark:shadow-[0_30px_100px_-35px_rgba(0,0,0,0.8)]">
+          {/* Top browser toolbar */}
+          <div className="relative flex min-h-14.5 items-center justify-between gap-3 bg-slate-50/80 px-4 py-3 dark:bg-[#20242C]/90 sm:px-6 transition-colors duration-500">
+
+            {/* Browser controls and title */}
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#F87171] shadow-sm" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24] shadow-sm" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#34D399] shadow-sm" />
+              </div>
+
+              <div className="hidden h-5 w-px bg-slate-200 dark:bg-slate-700 sm:block" />
+
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-amber-500 to-orange-500 text-white shadow-sm shadow-amber-500/20 dark:from-amber-400 dark:to-amber-500 transition-colors duration-500">
+                  <Waypoints className="h-3.5 w-3.5" />
+                </div>
+
+                <span className="truncate text-xs font-semibold text-slate-700 dark:text-slate-200 sm:text-sm">
+                  Org.Flow
+                </span>
+
+                <span className="hidden text-xs text-slate-400 sm:inline">
+                  /
+                </span>
+
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={current.id}
+                    initial={{ opacity: 0, y: 5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -5 }}
+                    transition={{ duration: 0.2 }}
+                    className="hidden truncate text-xs font-medium text-slate-500 sm:inline dark:text-slate-400"
+                  >
+                    {current.label}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Right toolbar status */}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+              <div className="hidden items-center gap-2 rounded-full border border-emerald-500/15 bg-emerald-500/6 px-3 py-1.5 sm:flex transition-colors duration-500">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-40" />
+                  <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  All systems operational
+                </span>
+              </div>
+
+              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 transition-colors duration-500">
+                OF
+              </div>
+            </div>
+          </div>
+
+          {/* Workspace body */}
+          <div className="grid min-h-87.5 grid-cols-[58px_1fr] sm:min-h-102.5 sm:grid-cols-[76px_1fr]">
+
+            {/* Sidebar */}
+            <aside className="relative flex flex-col items-center border-r border-slate-200/80 bg-slate-50/70 px-2 py-4 dark:border-slate-700/70 dark:bg-[#20242C]/70 sm:px-3 sm:py-5 transition-colors duration-500">
+
+              {/* Workspace home icon */}
+              <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-200/70 text-slate-600 dark:bg-slate-700/50 dark:text-slate-300">
+                <Waypoints className="h-4 w-4" />
+              </div>
+
+              <div className="mb-4 h-px w-7 bg-slate-200 dark:bg-slate-700" />
+
+              {/* Module navigation */}
+              <div
+                className="flex w-full flex-col items-center gap-2"
+                role="tablist"
+                aria-label="Workspace modules"
               >
-                <Icon className="h-4 w-4" />
-              </button>
-            );
-          })}
+                {modules.map((module) => {
+                  const Icon = module.icon;
+                  const selected = module.id === active;
+
+                  return (
+                    <motion.button
+                      key={module.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-label={module.title}
+                      title={module.title}
+                      onClick={() => onSelect(module.id)}
+                      whileHover={{ scale: 1.08 }}
+                      whileTap={{ scale: 0.92 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 20,
+                      }}
+                      className={`group relative flex h-10 w-10 items-center justify-center rounded-xl outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-amber-500 sm:h-11 sm:w-11 ${selected
+                        ? "bg-linear-to-br from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/25 dark:from-amber-400 dark:to-amber-500 dark:text-slate-950"
+                        : "text-slate-400 hover:bg-white hover:text-slate-800 dark:text-slate-500 dark:hover:bg-slate-700/70 dark:hover:text-slate-100"
+                        }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId="workspace-active-indicator"
+                          className="absolute -left-3.25 h-5 w-1 rounded-r-full bg-amber-500 sm:-left-4.25"
+                          transition={{
+                            type: "spring",
+                            stiffness: 350,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+
+                      <Icon
+                        className="h-4.25 w-4.25"
+                        strokeWidth={selected ? 2.3 : 1.8}
+                      />
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              {/* Bottom sidebar decoration */}
+              <div className="mt-auto flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                <Sparkles className="h-4 w-4" />
+              </div>
+            </aside>
+
+            {/* Main content */}
+            <main className="min-w-0 overflow-hidden bg-linear-to-br from-white via-white to-slate-50/80 p-4 dark:from-[#1B1E24] dark:via-[#1B1E24] dark:to-[#20242C] sm:p-6 lg:p-8 transition-colors duration-500">
+
+              {/* Dashboard heading */}
+              <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={current.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-600 dark:text-amber-400">
+                          {current.kicker} overview
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+                        {current.title}
+                      </h3>
+
+                      <p className="mt-1 max-w-lg text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-slate-400">
+                        {current.description}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div className="hidden items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs font-medium text-slate-500 shadow-sm sm:flex dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Live workspace
+                </div>
+              </div>
+
+              {/* Preview surface */}
+              <div className="relative min-h-55 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.2)] sm:min-h-65 sm:p-5 dark:border-slate-700/70 dark:bg-[#22262E] dark:shadow-[0_8px_30px_-18px_rgba(0,0,0,0.5)] transition-colors duration-500">
+
+                {/* Subtle preview decoration */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-0 h-32 w-32 rounded-full bg-amber-500/[0.035] blur-3xl dark:bg-amber-400/4"
+                />
+
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={current.id}
+                    initial={{
+                      opacity: 0,
+                      y: 12,
+                      filter: "blur(4px)",
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      filter: "blur(0px)",
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -8,
+                      filter: "blur(3px)",
+                    }}
+                    transition={{
+                      duration: 0.35,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="relative z-10 h-full"
+                  >
+                    <Preview />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom workspace status */}
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2 text-[10px] font-medium text-slate-400 dark:text-slate-500 sm:text-xs">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                  <span className="truncate">
+                    Everything connected. Everything in flow.
+                  </span>
+                </div>
+
+                <span className="shrink-0 text-[10px] font-medium text-slate-400 dark:text-slate-500 sm:text-xs">
+                  Org.Flow
+                </span>
+              </div>
+            </main>
+          </div>
         </div>
-        <div className="p-4 sm:p-5">
-          <Preview />
-        </div>
-      </div>
-    </div>
+      </motion.div>
+    </MotionConfig>
   );
 }
