@@ -10,14 +10,6 @@ import { useTheme } from "@/hooks/useTheme";
 // Import Components
 import BrandLogo from "../others/BrandLogo";
 
-// Main Variable
-const navItems = [
-  ["Product", "#product"],
-  ["Solutions", "#solutions"],
-  ["Resources", "#resources"],
-  ["About", "#about"],
-] as const;
-
 // Main Navbar component
 const Header = (): ReactElement => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,12 +19,8 @@ const Header = (): ReactElement => {
     <header className="fixed w-full top-0 z-30 bg-white/80 dark:bg-[#1B1E24]/80 backdrop-blur-md border-b border-stone-200/80 dark:border-[#393E48]/80 px-8 py-3 transition-colors duration-500">
 
       <div className="mx-auto flex items-center justify-between gap-6">
-        <Link
-          href="/"
-          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 rounded-md"
-        >
-          <BrandLogo />
-        </Link>
+
+        <BrandLogo />
 
         {/* Navbar Desktop View */}
         {/* <nav aria-label="Primary" className="hidden items-center gap-7 md:flex translate-x-12">
@@ -60,7 +48,7 @@ const Header = (): ReactElement => {
           {/* Get started */}
           <Link
             href="/auth/signup"
-            className="hidden sm:inline-flex group items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-600 to-amber-500 dark:from-amber-400 dark:to-amber-300 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 ease-out"
+            className="hidden sm:inline-flex group items-center justify-center gap-2 rounded-full bg-linear-to-r from-amber-600 to-amber-500 dark:from-amber-400 dark:to-amber-300 px-5 py-2.5 text-sm font-semibold text-white dark:text-slate-950 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-300 ease-out"
           >
             Get started
             <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -124,9 +112,9 @@ const Header = (): ReactElement => {
           >
             <span className="transition-transform duration-200 group-hover:scale-110">
               {menuOpen ? (
-                <X className="h-[18px] w-[18px]" />
+                <X className="h-4.5 w-4.5" />
               ) : (
-                <Menu className="h-[18px] w-[18px]" />
+                <Menu className="h-4.5 w-4.5" />
               )}
             </span>
           </button>

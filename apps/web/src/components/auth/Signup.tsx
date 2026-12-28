@@ -1,5 +1,4 @@
 'use client';
-
 import Link from 'next/link';
 import { FormEvent, useMemo, useState } from 'react';
 import { ArrowRight, Check, Code2, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
@@ -109,7 +108,7 @@ export default function Signup() {
                   placeholder="Alex"
                   autoComplete="given-name"
                   required
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-stone-50 px-3 text-sm text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-amber-400 dark:focus:bg-slate-800"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-stone-50 px-3 text-sm text-slate-900 outline-none transition-all duration-500 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-amber-400 dark:focus:bg-slate-800"
                 />
               </label>
 
@@ -122,7 +121,7 @@ export default function Signup() {
                   placeholder="Mercer"
                   autoComplete="family-name"
                   required
-                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-stone-50 px-3 text-sm text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-amber-400 dark:focus:bg-slate-800"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-stone-50 px-3 text-sm text-slate-900 outline-none transition-all duration-500 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:ring-4 focus:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-amber-400 dark:focus:bg-slate-800"
                 />
               </label>
             </motion.div>
@@ -139,7 +138,7 @@ export default function Signup() {
 
               <motion.span
                 whileFocus={{ scale: 1.005 }}
-                className="mt-1.5 flex h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-stone-50 px-3 text-slate-400 transition-all duration-200 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-amber-400 dark:focus-within:bg-slate-800"
+                className="mt-1.5 flex h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-stone-50 px-3 text-slate-400 transition-all duration-500 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-amber-400 dark:focus-within:bg-slate-800"
               >
                 <Mail size={16} aria-hidden="true" />
 
@@ -160,11 +159,11 @@ export default function Signup() {
                 hidden: { opacity: 0, y: 12 },
                 visible: { opacity: 1, y: 0 },
               }}
-              className="block text-xs font-semibold text-slate-700 dark:text-slate-200"
+              className="block text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500"
             >
               Password
 
-              <span className="mt-1.5 flex h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-stone-50 px-3 text-slate-400 transition-all duration-200 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-amber-400 dark:focus-within:bg-slate-800">
+              <span className="mt-1.5 flex h-11 items-center gap-2.5 rounded-xl border border-slate-200 bg-stone-50 px-3 text-slate-400 transition-all duration-500 focus-within:border-amber-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-amber-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:border-amber-400 dark:focus-within:bg-slate-800">
                 <LockKeyhole size={16} aria-hidden="true" />
 
                 <input
@@ -214,7 +213,7 @@ export default function Signup() {
                   {[0, 1, 2].map((item) => (
                     <div
                       key={item}
-                      className="h-1 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+                      className="h-1 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 transition-colors duration-500"
                     >
                       <motion.div
                         initial={false}
@@ -246,8 +245,8 @@ export default function Signup() {
                         key={requirement.label}
                         layout
                         className={`inline-flex items-center gap-1 text-[10px] font-medium transition-colors duration-200 ${requirement.valid
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-slate-400 dark:text-slate-500'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'text-slate-400 dark:text-slate-500'
                           }`}
                       >
                         <motion.span
@@ -339,42 +338,33 @@ export default function Signup() {
               )}
             </AnimatePresence>
 
-            {/* Primary CTA */}
+            {/* Submit button */}
             <motion.button
               type="submit"
-              whileHover={{
-                scale: 1.015,
-                y: -2,
-                boxShadow: '0 10px 25px -10px rgba(217,119,6,0.4)',
-              }}
+              whileHover={{ y: -2, scale: 1.005 }}
               whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-              className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-navy px-4 text-sm font-bold text-white shadow-lg shadow-slate-900/10 transition-colors hover:bg-[#1D3155] focus:outline-none focus:ring-4 focus:ring-amber-500/20 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+              transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+              className="group relative mt-2 flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#14213D] px-4 text-sm font-semibold text-white shadow-lg shadow-[#14213D]/15 transition-colors duration-500 hover:bg-[#1D3155] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/20 dark:bg-amber-400 dark:text-[#14213D] dark:shadow-amber-500/10 dark:hover:bg-amber-300"
             >
               <span className="relative z-10">Create Account</span>
 
               <motion.span
                 className="relative z-10"
+                initial={false}
                 whileHover={{ x: 4 }}
-                transition={{ type: 'spring', stiffness: 300 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 15 }}
               >
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={17} aria-hidden="true" />
               </motion.span>
 
-              <motion.span
-                aria-hidden="true"
-                className="absolute inset-0 bg-white/10"
-                initial={{ x: '-100%' }}
-                whileHover={{ x: '100%' }}
-                transition={{ duration: 0.6, ease: 'easeInOut' }}
-              />
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-white/10 transition-transform duration-500 group-hover:translate-x-full" />
             </motion.button>
 
             {/* Social divider */}
-            <div className="flex items-center gap-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500">
-              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+            <div className="flex items-center gap-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 transition-colors duration-500">
+              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700 transition-colors duration-500" />
               Or continue with
-              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+              <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700 transition-colors duration-500" />
             </div>
 
             {/* Social buttons */}
@@ -389,7 +379,7 @@ export default function Signup() {
                   whileHover={{ y: -2, borderColor: '#D97706' }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/70 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white/70 text-sm font-semibold text-slate-700 shadow-sm transition-colors duration-500 hover:bg-white dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   {provider.icon === 'G' ? (
                     <span className="font-bold text-red-500">G</span>

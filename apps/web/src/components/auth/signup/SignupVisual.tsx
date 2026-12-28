@@ -1,8 +1,7 @@
 'use client';
-
 import { useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
-import { Bolt, FolderKanban, Mail, TrendingUp, ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import { Bolt, FolderKanban, Mail, TrendingUp, ArrowUpRight, Check } from 'lucide-react';
 
 const nodes = [
   {
@@ -113,7 +112,7 @@ export default function SignupVisual() {
         {/* Animated ambient glows */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-amber-300/30 blur-[100px]"
+          className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-amber-300/30 blur-[100px] transition-colors duration-500"
           animate={{
             x: [0, -20, 0],
             y: [0, 25, 0],
@@ -193,14 +192,14 @@ export default function SignupVisual() {
         </svg>
 
         {/* Main visual content */}
-        <div className="relative z-10 flex w-full max-w-[440px] -translate-x-2 flex-col items-center px-5">
+        <div className="relative z-10 flex w-full max-w-110 -translate-x-2 flex-col items-center px-5">
           {/* Orbital diagram */}
-          <div className="relative aspect-square w-full max-w-[390px]">
+          <div className="relative aspect-square w-full max-w-97.5">
 
             {/* Center ambient glow */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-amber-300/30 via-blue-300/20 to-emerald-300/30 blur-3xl"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-tr from-amber-300/30 via-blue-300/20 to-emerald-300/30 blur-3xl transition-colors duration-500"
               animate={{
                 scale: [1, 1.2, 1],
                 opacity: [0.6, 1, 0.6],
@@ -382,11 +381,11 @@ export default function SignupVisual() {
                     scale: 1.08,
                   }}
                   whileTap={{ scale: 0.95 }}
-                  className={`absolute ${nodePositions[index]} z-10 flex h-[76px] w-[86px] flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white/95 shadow-lg backdrop-blur-xl transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:bg-[#22262E]/95 ${styles.border
+                  className={`absolute ${nodePositions[index]} z-10 flex h-19 w-21.5 flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white/95 shadow-lg backdrop-blur-xl transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:bg-[#22262E]/95 ${styles.border
                     } ${isActive
                       ? 'shadow-xl shadow-slate-900/10 dark:shadow-black/20'
                       : 'shadow-slate-900/5'
-                    }`}
+                    } transition-colors duration-500`}
                 >
                   <span
                     className={`grid h-9 w-9 place-items-center rounded-xl ${styles.icon}`}
@@ -394,7 +393,7 @@ export default function SignupVisual() {
                     <Icon size={17} aria-hidden="true" />
                   </span>
 
-                  <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="text-[10px] font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500">
                     {node.label}
                   </span>
 
@@ -420,9 +419,9 @@ export default function SignupVisual() {
                 stiffness: 350,
                 damping: 20,
               }}
-              className="absolute left-1/2 top-1/2 z-20 grid h-[86px] w-[86px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[26px] border border-amber-500/50 bg-white shadow-[0_12px_35px_-8px_rgba(20,33,61,0.25)] dark:border-amber-400/50 dark:bg-[#22262E] dark:shadow-black/30"
+              className="absolute left-1/2 top-1/2 z-20 grid h-21.5 w-21.5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[26px] border border-amber-500/50 bg-white shadow-[0_12px_35px_-8px_rgba(20,33,61,0.25)] dark:border-amber-400/50 dark:bg-[#22262E] dark:shadow-black/30 transition-colors duration-500"
             >
-              <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-[#14213D] shadow-inner dark:bg-[#101A30]">
+              <div className="relative grid h-14 w-14 place-items-center rounded-2xl bg-[#14213D] shadow-inner dark:bg-[#101A30] transition-colors duration-500">
                 <svg
                   viewBox="0 0 64 64"
                   className="h-10 w-10"
@@ -447,7 +446,7 @@ export default function SignupVisual() {
                 </svg>
               </div>
 
-              <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-white bg-amber-500 text-white dark:border-[#22262E]">
+              <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full border-2 border-white bg-amber-500 text-white dark:border-[#22262E] transition-colors duration-500">
                 <ArrowUpRight size={10} />
               </span>
             </motion.button>
@@ -462,7 +461,7 @@ export default function SignupVisual() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -8, filter: 'blur(3px)' }}
                 transition={{ duration: 0.3, ease }}
-                className={`flex items-center justify-between rounded-2xl border border-white/70 px-4 py-3 shadow-sm backdrop-blur-md dark:border-white/5 ${activeStyles.background}`}
+                className={`flex items-center justify-between rounded-2xl border border-white/70 px-4 py-3 shadow-sm backdrop-blur-md dark:border-white/5 ${activeStyles.background} transition-colors duration-500`}
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -533,7 +532,7 @@ export default function SignupVisual() {
                     stiffness: 350,
                     damping: 25,
                   }}
-                  className={`h-1.5 rounded-full ${styles.dot} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#14213D]`}
+                  className={`h-1.5 rounded-full ${styles.dot} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#14213D] transition-colors duration-500`}
                 />
               );
             })}
