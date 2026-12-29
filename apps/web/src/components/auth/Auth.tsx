@@ -151,13 +151,14 @@ export default function Auth({ children }: AuthProps) {
           >
             {/* Header */}
             <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7 lg:left-[45%] lg:right-0 lg:px-10">
-
               <motion.div
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.35, duration: 0.5 }}
               >
-                {<BrandLogo />}
+                <div className='pointer-events-none'>
+                  {<BrandLogo />}
+                </div>
               </motion.div>
 
               <motion.div
@@ -167,12 +168,10 @@ export default function Auth({ children }: AuthProps) {
               >
                 {navigation}
               </motion.div>
-
             </header>
 
             {/* Sign-in content */}
             {children}
-
           </motion.div>
         </main>
       </MotionConfig>
@@ -250,7 +249,9 @@ export default function Auth({ children }: AuthProps) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.35, duration: 0.5 }}
                 >
-                  {<BrandLogo />}
+                  <div className='pointer-events-none'>
+                    {<BrandLogo />}
+                  </div>
                 </motion.div>
 
                 <motion.div

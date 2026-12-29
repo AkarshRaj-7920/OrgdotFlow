@@ -3,3 +3,8 @@ packages:
   - "packages/*"
 allowBuilds:
   esbuild: false
+permissions:
+  "@prisma/orm-postgres":
+    skills: false
+  prisma:
+    skills: false
