@@ -1,0 +1,28 @@
+import { inferAdditionalFields, emailOTPClient } from 'better-auth/client/plugins'
+import { createAuthClient } from 'better-auth/react'
+
+export const authClient = createAuthClient({
+    baseURL: process.env.NEXT_PUBLIC_API_URL,
+
+    plugins: [
+        inferAdditionalFields({
+            user: {
+                firstname: {
+                    type: 'string',
+                    required: true,
+                },
+                lastname: {
+                    type: 'string',
+                    required: false,
+                },
+                username: {
+                    type: 'string',
+                    required: false,
+                },
+            },
+        }),
+
+        emailOTPClient(),
+    ],
+
+})

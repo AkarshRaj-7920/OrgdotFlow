@@ -4,7 +4,7 @@
 
 This app's version of NestJS is likely newer than what you know. https://docs.nestjs.com/llms.txt indexes its documentation, with a markdown page per chapter.
 
-The official NestJS agent skills are installed with `npx @nestjs/skills add --agent cursor`, which also updates them: the mistakes agents make in Nest apps, with recipes checked on the released packages. An agent loads a skill when a task matches it.
+The official NestJS agent skills are installed with `npx @nestjs/skills add --agent agents`, which also updates them: the mistakes agents make in Nest apps, with recipes checked on the released packages. An agent loads a skill when a task matches it.
 
 Nest has first-party packages for these, so check them before adding another library or writing your own:
 

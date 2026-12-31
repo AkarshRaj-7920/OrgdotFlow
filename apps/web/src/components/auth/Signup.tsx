@@ -1,20 +1,26 @@
 'use client';
 import Link from 'next/link';
 import { FormEvent, useMemo, useState } from 'react';
-import { ArrowRight, Check, Code2, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
+import { ArrowRight, Check, Code2, Eye, EyeOff, Loader2, LockKeyhole, Mail } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SignupVisual from './signup/SignupVisual';
 import OTPVerification from './OTPVerification';
+import { authClient } from '@/lib/auth-client';
+import { useRouter } from 'next/navigation';
 
 type AuthStep = 'credentials' | 'verification';
 
 export default function Signup() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+
   const [authStep, setAuthStep] = useState<AuthStep>('credentials');
   const [isVerifying, setIsVerifying] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+
   const [signupEmail, setSignupEmail] = useState('');
 
   const requirements = useMemo(() => ({
@@ -25,14 +31,12 @@ export default function Signup() {
 
   const score = Object.values(requirements).filter(Boolean).length;
 
-  const strength = score === 3
-    ? ['Strong', 'text-emerald-700 dark:text-emerald-400']
-    : score === 2
-      ? ['Good', 'text-amber-700 dark:text-amber-400']
-      : ['Weak', 'text-red-600 dark:text-red-400'];
+  const strength = score === 3 ? ['Strong', 'text-emerald-700 dark:text-emerald-400'] : score === 2 ? ['Good', 'text-amber-700 dark:text-amber-400'] : ['Weak', 'text-red-600 dark:text-red-400'];
+
+  const router = useRouter();
 
   // Submit Handler
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const form = new FormData(event.currentTarget);
@@ -51,14 +55,31 @@ export default function Signup() {
     if (score < 3) return setError('Please meet all password requirements.');
 
     setError('');
-    setSubmitted(true);
+    setIsVerifying(true);
 
     try {
-      // TODO: Call your signup API here.
+      // API Call here.
+      const { data, error } = await authClient.signUp.email({
+        name: [firstName, lastName].filter(Boolean).join(' '),
+        email,
+        password,
+        firstname: firstName,
+        ...(lastName ? { lastname: lastName } : {}),
+      });
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (!data) {
+        throw new Error('Signup failed. Please try again.');
+      }
+
       // The API should create a pending signup and send an OTP.
       setSignupEmail(email);
-
+      setSubmitted(true);
       setAuthStep('verification');
+
     } catch (error) {
       setError(
         error instanceof Error
@@ -366,20 +387,31 @@ export default function Signup() {
                   whileHover={{ y: -2, scale: 1.005 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                  disabled={isVerifying}
                   className="group relative mt-2 flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-[#1E40AF] px-4 text-sm font-semibold text-white shadow-lg shadow-[#14213D]/15 transition-colors duration-500 hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-500/20 dark:bg-amber-400 dark:text-[#14213D] dark:shadow-amber-500/10 dark:hover:bg-amber-300"
                 >
-                  <span className="relative z-10">Create Account</span>
+                  {isVerifying ? (
+                    <>
+                      <Loader2 className="animate-spin" size={18} />
+                      Sending verification code...
+                    </>
+                  ) : (
+                    <>
+                      <span className="relative z-10">Create Account</span>
 
-                  <motion.span
-                    className="relative z-10"
-                    initial={false}
-                    whileHover={{ x: 4 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                  >
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </motion.span>
+                      <motion.span
+                        className="relative z-10"
+                        initial={false}
+                        whileHover={{ x: 4 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                      >
+                        <ArrowRight size={17} aria-hidden="true" />
+                      </motion.span>
 
-                  <span className="pointer-events-none absolute inset-0 -translate-x-full bg-white/10 transition-transform duration-500 group-hover:translate-x-full" />
+                      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-white/10 transition-transform duration-500 group-hover:translate-x-full" />
+                    </>
+                  )}
+
                 </motion.button>
 
                 {/* Social divider */}
@@ -430,16 +462,54 @@ export default function Signup() {
               className="mx-auto w-full max-w-104"
             >
 
-              <OTPVerification
-                email={signupEmail}
-                onVerify={async (otp) => {
-                  console.log('Verify OTP:', otp);
-                }}
-                onResend={async () => {
-                  console.log('Resend OTP');
-                }}
-                onBack={() => setAuthStep('credentials')}
-              />
+              {isRedirecting ? (
+                <div className="flex min-h-100 flex-col items-center justify-center gap-4">
+                  <Loader2 className="h-10 w-10 animate-spin" />
+                  <p className="text-sm font-medium">
+                    Verification successful! Redirecting to your workspace...
+                  </p>
+                </div>
+              ) : (
+                <OTPVerification
+                  email={signupEmail}
+
+                  onVerify={
+                    async (otp) => {
+                      setIsRedirecting(true);
+
+                      try {
+                        const { error } = await authClient.emailOtp.verifyEmail({
+                          email: signupEmail,
+                          otp,
+                        });
+
+                        if (error) {
+                          throw new Error(error.message);
+                        }
+
+                        // Email verified successfully
+                        router.push('/dashboard');
+                      } catch (error) {
+                        setIsRedirecting(false);
+                        throw error;
+                      }
+                    }}
+
+                  onResend={async () => {
+                    const { error } = await authClient.emailOtp.sendVerificationOtp({
+                      email: signupEmail,
+                      type: 'email-verification',
+                    });
+
+                    if (error) {
+                      throw new Error(error.message);
+                    }
+                  }}
+
+                  onBack={() => setAuthStep('credentials')}
+                />
+              )}
+
             </motion.div>
           )}
 

@@ -1,25 +1,20 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { UserService } from './user/user.service.js';
+import { UserController } from './user/user.controller.js';
 import { UserModule } from './user/user.module.js';
-import { RedisModule } from './redis/redis.module.js';
-import { PrismaService } from './prisma/prisma.service.js';
-import { AuthModule } from './auth/auth.module.js';
-import { EmailModule } from './email/email.module.js';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    UserModule,
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
-    }),
-    UserModule,
-    RedisModule,
-    AuthModule,
-    EmailModule
+    })
   ],
-  controllers: [AppController],
-  providers: [AppService, PrismaService],
+  controllers: [AppController, UserController],
+  providers: [AppService, UserService],
 })
-export class AppModule { }
+export class AppModule {}
